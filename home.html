@@ -14,176 +14,181 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f3f5fa;
-    color: #222;
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #17133d,
+        #392477,
+        #7651c8,
+        #a47be8
+    );
+    background-size: 300% 300%;
+    animation: gradientMove 10s ease infinite;
+    color: white;
+}
+
+/* Background animation */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating background circles */
+.circle {
+    position: fixed;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    filter: blur(2px);
+    animation: float 7s infinite ease-in-out alternate;
+    pointer-events: none;
+}
+
+.circle1 {
+    width: 250px;
+    height: 250px;
+    top: 10%;
+    left: 5%;
+}
+
+.circle2 {
+    width: 350px;
+    height: 350px;
+    bottom: 5%;
+    right: 5%;
+    animation-delay: 2s;
+}
+
+.circle3 {
+    width: 150px;
+    height: 150px;
+    top: 55%;
+    left: 40%;
+    animation-delay: 3s;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(0) scale(1);
+    }
+    to {
+        transform: translateY(-35px) scale(1.1);
+    }
+}
+
+/* Main container */
+.container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     padding: 25px;
 }
 
-.container {
-    max-width: 750px;
-    margin: auto;
+/* Glass card */
+.hero {
+    width: 100%;
+    max-width: 850px;
+    text-align: center;
+    padding: 55px 30px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(18px);
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
 }
 
-header {
-    text-align: center;
+/* Logo */
+.logo {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #ffe66d, #ff9e67);
+    border-radius: 28px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    box-shadow: 0 10px 35px rgba(255,180,100,0.4);
+    transform: rotate(-8deg);
+    transition: 0.4s;
+}
+
+.logo:hover {
+    transform: rotate(0deg) scale(1.12);
+}
+
+/* Heading */
+h1 {
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+h1 span {
+    color: #ffe66d;
+}
+
+.subtitle {
+    color: #eee5ff;
+    font-size: 17px;
+    line-height: 1.7;
     margin-bottom: 30px;
 }
 
-header h1 {
-    color: #6254dc;
-    font-size: 32px;
-    margin-bottom: 10px;
-}
-
-header p {
-    color: #777;
-}
-
-.card {
-    background: white;
-    padding: 22px;
-    border-radius: 15px;
-    margin-bottom: 20px;
-    box-shadow: 0 4px 15px #0000000d;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-}
-
-.stat {
-    text-align: center;
-    background: #f6f5ff;
-    padding: 18px 8px;
-    border-radius: 12px;
-}
-
-.stat h2 {
-    color: #6254dc;
-    margin-bottom: 5px;
-}
-
-.stat p {
-    font-size: 13px;
-    color: #777;
-}
-
-.progress-bar {
-    height: 12px;
-    background: #eee;
-    border-radius: 20px;
-    margin-top: 15px;
-    overflow: hidden;
-}
-
-.progress {
-    height: 100%;
-    width: 0%;
-    background: #6254dc;
-    transition: 0.3s;
-}
-
-.add-box {
-    display: flex;
-    gap: 10px;
-    margin-top: 15px;
-}
-
-input {
-    flex: 1;
-    min-width: 0;
-    padding: 13px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    outline: none;
-    font-size: 15px;
-}
-
-button {
-    border: none;
-    cursor: pointer;
-    border-radius: 8px;
-    padding: 12px 17px;
-    background: #6254dc;
-    color: white;
+/* Button */
+.start-btn {
+    display: inline-block;
+    padding: 15px 35px;
+    background: linear-gradient(135deg, #ffe66d, #ffae65);
+    color: #34205d;
+    text-decoration: none;
+    font-size: 16px;
     font-weight: bold;
+    border-radius: 50px;
+    transition: 0.3s;
+    box-shadow: 0 8px 25px rgba(255,180,100,0.3);
 }
 
-button:hover {
-    opacity: 0.85;
+.start-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(255,180,100,0.5);
 }
 
-.habit {
+/* Features */
+.features {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 16px 5px;
-    border-bottom: 1px solid #eee;
-    gap: 10px;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 40px;
 }
 
-.habit:last-child {
-    border-bottom: none;
+.feature {
+    background: rgba(255,255,255,0.13);
+    padding: 15px 20px;
+    border-radius: 15px;
+    font-size: 14px;
 }
 
-.habit-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.habit input[type="checkbox"] {
-    width: 19px;
-    height: 19px;
-    accent-color: #6254dc;
-}
-
-.completed {
-    text-decoration: line-through;
-    color: #aaa;
-}
-
-.delete {
-    background: #ffeded;
-    color: #e34b4b;
-    padding: 8px 12px;
-}
-
-.reset {
-    background: #222;
-    margin-top: 15px;
-    width: 100%;
-}
-
-footer {
-    text-align: center;
-    color: #999;
-    font-size: 13px;
-    margin-top: 25px;
-}
-
-@media(max-width: 500px) {
-    body {
-        padding: 15px;
+/* Responsive */
+@media(max-width: 600px) {
+    h1 {
+        font-size: 30px;
     }
 
-    header h1 {
-        font-size: 26px;
+    .hero {
+        padding: 40px 20px;
     }
 
-    .stats {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-    .stat {
-        padding: 14px 5px;
-    }
-
-    .add-box {
-        flex-direction: column;
+    .logo {
+        width: 80px;
+        height: 80px;
+        font-size: 42px;
     }
 }
 </style>
@@ -191,220 +196,41 @@ footer {
 
 <body>
 
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+<div class="circle circle3"></div>
+
 <div class="container">
 
-<header>
-    <h1>✨ Daily Habit Tracker</h1>
-    <p>Build better habits, one day at a time!</p>
-    <p id="today" style="margin-top:12px;"></p>
-</header>
+    <div class="hero">
 
-<div class="card">
-    <h3>📊 Your Daily Progress</h3>
-
-    <div class="stats">
-        <div class="stat">
-            <h2 id="total">0</h2>
-            <p>Total Habits</p>
+        <!-- Website Logo -->
+        <div class="logo">
+            ✓
         </div>
 
-        <div class="stat">
-            <h2 id="done">0</h2>
-            <p>Completed</p>
+        <!-- Website Name -->
+        <h1>Daily <span>Habit</span> Tracker</h1>
+
+        <p class="subtitle">
+            Build Better Habits. Create a Better Life.<br>
+            Track your daily goals and make every day count!
+        </p>
+
+        <a href="#habits" class="start-btn">
+            Start Your Journey →
+        </a>
+
+        <!-- Features -->
+        <div class="features">
+            <div class="feature">🎯 Daily Goals</div>
+            <div class="feature">🔥 Track Streaks</div>
+            <div class="feature">📊 Track Progress</div>
         </div>
 
-        <div class="stat">
-            <h2 id="percentage">0%</h2>
-            <p>Progress</p>
-        </div>
     </div>
 
-    <div class="progress-bar">
-        <div class="progress" id="progress"></div>
-    </div>
 </div>
-
-<div class="card">
-    <h3>➕ Add New Habit</h3>
-
-    <div class="add-box">
-        <input
-            type="text"
-            id="habitInput"
-            placeholder="Enter your new habit..."
-        >
-
-        <button onclick="addHabit()">Add Habit</button>
-    </div>
-</div>
-
-<div class="card">
-    <h3>📅 Today's Habits</h3>
-
-    <div id="habitList"></div>
-
-    <button class="reset" onclick="resetHabits()">
-        Reset Today's Progress
-    </button>
-</div>
-
-<footer>
-    Made with ❤️ | Stay Consistent, Stay Successful!
-</footer>
-
-</div>
-
-<script>
-
-// Get today's date
-function getToday() {
-    return new Date().toLocaleDateString();
-}
-
-document.getElementById("today").innerText =
-    new Date().toDateString();
-
-// Load saved data
-let savedData = JSON.parse(
-    localStorage.getItem("habitTracker")
-) || {};
-
-let habits = savedData.habits || [];
-
-let lastDate = savedData.date || getToday();
-
-// Reset completion when a new day starts
-if (lastDate !== getToday()) {
-    habits.forEach(habit => habit.done = false);
-    lastDate = getToday();
-    saveData();
-}
-
-// Save data
-function saveData() {
-    localStorage.setItem(
-        "habitTracker",
-        JSON.stringify({
-            habits: habits,
-            date: lastDate
-        })
-    );
-}
-
-// Add habit
-function addHabit() {
-    let input = document.getElementById("habitInput");
-    let name = input.value.trim();
-
-    if (name === "") {
-        alert("Please enter a habit!");
-        return;
-    }
-
-    habits.push({
-        id: Date.now(),
-        name: name,
-        done: false
-    });
-
-    input.value = "";
-
-    saveData();
-    displayHabits();
-}
-
-// Display habits
-function displayHabits() {
-    let list = document.getElementById("habitList");
-    list.innerHTML = "";
-
-    habits.forEach(habit => {
-
-        let div = document.createElement("div");
-        div.className = "habit";
-
-        let left = document.createElement("div");
-        left.className = "habit-left";
-
-        let checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.checked = habit.done;
-
-        checkbox.onchange = function() {
-            habit.done = checkbox.checked;
-            saveData();
-            displayHabits();
-        };
-
-        let span = document.createElement("span");
-        span.textContent = habit.name;
-
-        if (habit.done) {
-            span.classList.add("completed");
-        }
-
-        left.appendChild(checkbox);
-        left.appendChild(span);
-
-        let deleteBtn = document.createElement("button");
-        deleteBtn.textContent = "Delete";
-        deleteBtn.className = "delete";
-
-        deleteBtn.onclick = function() {
-            habits = habits.filter(h => h.id !== habit.id);
-            saveData();
-            displayHabits();
-        };
-
-        div.appendChild(left);
-        div.appendChild(deleteBtn);
-
-        list.appendChild(div);
-    });
-
-    updateStats();
-}
-
-// Update statistics
-function updateStats() {
-    let total = habits.length;
-    let completed = habits.filter(h => h.done).length;
-
-    let percentage = total === 0
-        ? 0
-        : Math.round((completed / total) * 100);
-
-    document.getElementById("total").innerText = total;
-    document.getElementById("done").innerText = completed;
-    document.getElementById("percentage").innerText =
-        percentage + "%";
-
-    document.getElementById("progress").style.width =
-        percentage + "%";
-}
-
-// Reset progress
-function resetHabits() {
-    if (confirm("Reset all today's completed habits?")) {
-        habits.forEach(habit => habit.done = false);
-
-        saveData();
-        displayHabits();
-    }
-}
-
-// Enter key support
-document.getElementById("habitInput")
-.addEventListener("keypress", function(event) {
-    if (event.key === "Enter") {
-        addHabit();
-    }
-});
-
-// Initial display
-displayHabits();
-
-</script>
 
 </body>
 </html>
