@@ -1,24 +1,410 @@
-    {
-      "owner": "sohamjoshi1108-spec",
-      "repo": "daily-habit-trackar",
-      "branch": "main",
-      "path": "home.html",
-      "sha": "8b1378e64b883b9e8e080b29c331e74d8003045a",
-      "message": "Create interactive daily habit tracker",
-      "content": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"theme-color\" content=\"#f6f7f2\">\n  <title>Daylight — Daily Habit Tracker</title>\n  <style>\n    :root {\n      color-scheme: light;\n      --ink: #202821;\n      --muted: #788078;\n      --paper: #f6f7f2;\n      --card: #fff;\n      --line: #e8ebe4;\n      --green: #357c58;\n      --green-dark: #286044;\n      --green-soft: #eaf3eb;\n      --orange: #e5a56a;\n      --shadow: 0 16px 48px rgba(34, 49, 37, .06);\n    }\n    * { box-sizing: border-box; }\n    body {\n      margin: 0;\n      min-width: 320px;\n      background: var(--paper);\n      color: var(--ink);\n      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif;\n    }\n    button, input { font: inherit; }\n    button { cursor: pointer; }\n    .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }\n    header { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }\n    .brand { display: flex; gap: 11px; align-items: center; font-weight: 750; letter-spacing: -.04em; font-size: 19px; }\n    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; color: white; background: var(--green); font-size: 17px; }\n    .today-label { color: var(--muted); font-size: 13px; font-weight: 600; }\n    main { padding: 48px 0 64px; }\n    .intro { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }\n    .eyebrow { color: var(--green); text-transform: uppercase; letter-spacing: .14em; font-size: 11px; font-weight: 800; }\n    h1 { margin: 9px 0 8px; font-size: clamp(32px, 5vw, 46px); line-height: 1.08; letter-spacing: -.055em; }\n    .subtitle { margin: 0; color: var(--muted); font-size: 15px; }\n    .date-pill { white-space: nowrap; border: 1px solid var(--line); background: var(--card); padding: 11px 15px; border-radius: 999px; font-size: 13px; font-weight: 650; }\n    .overview { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(220px, .75fr); gap: 18px; margin-bottom: 24px; }\n    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }\n    .progress-panel { padding: 24px 26px; display: flex; align-items: center; gap: 22px; }\n    .progress-copy { flex: 1; min-width: 0; }\n    .progress-top { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; }\n    .progress-top h2, .section-heading h2 { font-size: 16px; margin: 0; letter-spacing: -.02em; }\n    .progress-number { color: var(--green); font-size: 13px; font-weight: 750; }\n    .progress-track { height: 9px; margin-top: 17px; border-radius: 20px; background: #edf0e9; overflow: hidden; }\n    .progress-fill { width: 0; height: 100%; background: var(--green); border-radius: inherit; transition: width .25s ease; }\n    .progress-note { margin: 10px 0 0; color: var(--muted); font-size: 12px; }\n    .ring { --progress: 0%; width: 68px; height: 68px; flex: 0 0 68px; display: grid; place-items: center; border-radius: 50%; background: conic-gradient(var(--green) var(--progress), #edf0e9 0); position: relative; }\n    .ring::before { content: \"\"; position: absolute; inset: 7px; background: white; border-radius: inherit; }\n    .ring span { position: relative; font-size: 14px; font-weight: 800; }\n    .streak-panel { padding: 21px 24px; display: flex; align-items: center; gap: 15px; }\n    .flame { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; background: #fff3e7; font-size: 20px; }\n    .streak-number { font-size: 24px; font-weight: 800; letter-spacing: -.05em; }\n    .streak-copy { margin-top: 2px; color: var(--muted); font-size: 12px; }\n    .section-heading { display: flex; align-items: center; justify-content: space-between; margin: 32px 0 13px; }\n    .section-heading span { color: var(--muted); font-size: 12px; }\n    .habit-list { display: grid; gap: 10px; }\n    .habit { display: flex; align-items: center; gap: 15px; padding: 16px 18px; min-height: 76px; }\n    .habit-check { appearance: none; flex: 0 0 25px; width: 25px; height: 25px; margin: 0; border: 1.5px solid #d5dbd2; border-radius: 9px; background: white; display: grid; place-items: center; transition: .18s ease; cursor: pointer; }\n    .habit-check:checked { background: var(--green); border-color: var(--green); }\n    .habit-check:checked::after { content: \"✓\"; color: white; font-size: 16px; font-weight: 800; }\n    .habit-check:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #a6cbb0; outline-offset: 3px; }\n    .habit-emoji { font-size: 20px; width: 27px; text-align: center; }\n    .habit-info { flex: 1; min-width: 0; }\n    .habit-name { font-size: 14px; font-weight: 700; }\n    .habit-meta { margin-top: 4px; color: var(--muted); font-size: 11px; }\n    .habit-streak { color: #777e74; white-space: nowrap; font-size: 11px; font-weight: 650; }\n    .remove-button { border: 0; color: #9aa198; background: transparent; padding: 7px; border-radius: 8px; font-size: 17px; line-height: 1; }\n    .remove-button:hover { color: #a64b45; background: #fbefec; }\n    .add-form { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 11px; }\n    .add-form input { min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); padding: 8px 7px; }\n    .add-form input[type=\"text\"] { flex: 1; }\n    .add-form input[type=\"text\"]::placeholder { color: #9aa198; }\n    .emoji-input { width: 42px; text-align: center; }\n    .add-button { border: 0; padding: 10px 15px; border-radius: 11px; color: white; background: var(--green); font-size: 12px; font-weight: 750; }\n    .add-button:hover { background: var(--green-dark); }\n    .week-panel { padding: 21px 22px 18px; }\n    .week-title { display: flex; align-items: center; justify-content: space-between; }\n    .week-title h2 { margin: 0; font-size: 14px; }\n    .week-title span { color: var(--muted); font-size: 11px; }\n    .week-bars { height: 90px; display: flex; align-items: end; justify-content: space-around; gap: 10px; margin-top: 19px; }\n    .day-column { flex: 1; display: flex; height: 100%; flex-direction: column; align-items: center; justify-content: end; gap: 7px; }\n    .bar-track { width: min(28px, 100%); height: 67px; display: flex; align-items: end; border-radius: 8px; background: #f0f2ed; overflow: hidden; }\n    .bar-fill { width: 100%; min-height: 3px; border-radius: inherit; background: #a9cbb0; transition: height .2s ease; }\n    .bar-fill.today { background: var(--green); }\n    .day-label { color: var(--muted); font-size: 10px; }\n    .week-summary { border-top: 1px solid var(--line); padding-top: 13px; margin-top: 16px; display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; }\n    .week-summary strong { color: var(--ink); }\n    .empty-state { text-align: center; color: var(--muted); padding: 30px 15px; border: 1px dashed #dfe4db; border-radius: 16px; font-size: 13px; }\n    @media (max-width: 700px) {\n      .shell { width: min(100% - 28px, 540px); }\n      header { height: 70px; }\n      main { padding-top: 34px; }\n      .intro { align-items: start; flex-direction: column; gap: 14px; }\n      .overview { grid-template-columns: 1fr; }\n      .progress-panel { padding: 20px; }\n      .habit { padding: 14px; gap: 11px; }\n      .habit-streak { display: none; }\n      .add-form { gap: 4px; }\n      .add-button { padding: 10px 11px; }\n    }\n    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; } }\n  </style>\n</head>\n<body>\n  <div class=\"shell\">\n    <header>\n      <div class=\"brand\"><span class=\"brand-mark\" aria-hidden=\"true\">☀</span>daylight</div>\n      <div class=\"today-label\" id=\"header-date\"></div>\n    </header>\n    <main>\n      <section class=\"intro\" aria-labelledby=\"page-title\">\n        <div>\n          <div class=\"eyebrow\">A little progress, every day</div>\n          <h1 id=\"page-title\">Make today count.</h1>\n          <p class=\"subtitle\">Small steps turn into meaningful change. You've got this.</p>\n        </div>\n        <div class=\"date-pill\" id=\"full-date\"></div>\n      </section>\n\n      <section class=\"overview\" aria-label=\"Today's overview\">\n        <div class=\"panel progress-panel\">\n          <div class=\"progress-copy\">\n            <div class=\"progress-top\"><h2>Today's progress</h2><span class=\"progress-number\" id=\"progress-count\">0 of 0 habits</span></div>\n            <div class=\"progress-track\" role=\"progressbar\" aria-label=\"Today's habits completed\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"0\" id=\"progress-bar\"><div class=\"progress-fill\" id=\"progress-fill\"></div></div>\n            <p class=\"progress-note\" id=\"progress-note\">Add a habit and start your day.</p>\n          </div>\n          <div class=\"ring\" id=\"progress-ring\" aria-hidden=\"true\"><span id=\"progress-percent\">0%</span></div>\n        </div>\n        <div class=\"panel streak-panel\">\n          <div class=\"flame\" aria-hidden=\"true\">🔥</div>\n          <div><div class=\"streak-number\"><span id=\"streak-number\">0</span> days</div><div class=\"streak-copy\">Your best current streak</div></div>\n        </div>\n      </section>\n\n      <div class=\"section-heading\"><h2>Your daily habits</h2><span id=\"habit-total\">0 habits</span></div>\n      <section class=\"habit-list\" id=\"habit-list\" aria-label=\"Your daily habits\"></section>\n      <form class=\"panel add-form\" id=\"add-form\">\n        <input class=\"emoji-input\" id=\"habit-emoji\" type=\"text\" maxlength=\"4\" value=\"✨\" aria-label=\"Habit emoji\">\n        <input id=\"habit-name\" type=\"text\" maxlength=\"50\" placeholder=\"Add a habit to your day...\" aria-label=\"New habit name\" required>\n        <button class=\"add-button\" type=\"submit\">＋ Add habit</button>\n      </form>\n\n      <div class=\"section-heading\"><h2>This week</h2><span>One day at a time</span></div>\n      <section class=\"panel week-panel\" aria-label=\"Weekly habit completion\">\n        <div class=\"week-title\"><h2>Daily completion</h2><span id=\"week-range\"></span></div>\n        <div class=\"week-bars\" id=\"week-bars\"></div>\n        <div class=\"week-summary\"><span>Completed this week</span><strong id=\"week-summary\">0 habits</strong></div>\n      </section>\n    </main>\n  </div>\n  <script>\n    (() => {\n      const STORAGE_KEY = 'daylight-habit-tracker-v1';\n      const seedHabits = [\n        { id: 'water', name: 'Drink 8 glasses of water', emoji: '💧' },\n        { id: 'read', name: 'Read for 20 minutes', emoji: '📚' },\n        { id: 'move', name: 'Move your body', emoji: '🏃' },\n        { id: 'journal', name: 'Write in my journal', emoji: '✍️' }\n      ];\n      const today = new Date();\n      const dateKey = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;\n      const shiftDate = (date, amount) => { const next = new Date(date); next.setDate(next.getDate() + amount); return next; };\n      const dateLabel = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric' });\n      let state;\n      try {\n        state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');\n      } catch (error) {\n        console.error('Could not read saved habits:', error);\n      }\n      if (!state || !Array.isArray(state.habits) || !state.completed || typeof state.completed !== 'object') {\n        state = { habits: seedHabits, completed: {} };\n      }\n      const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));\n      const checkedToday = (id) => Boolean(state.completed[dateKey(today)]?.[id]);\n      const streakFor = (id) => {\n        let count = 0;\n        let date = new Date(today);\n        while (state.completed[dateKey(date)]?.[id]) {\n          count += 1;\n          date = shiftDate(date, -1);\n        }\n        return count;\n      };\n      const list = document.getElementById('habit-list');\n\n      document.getElementById('header-date').textContent = dateLabel.format(today);\n      document.getElementById('full-date').textContent = new Intl.DateTimeFormat(undefined, { month: 'long', day: 'numeric', year: 'numeric' }).format(today);\n\n      function renderHabits() {\n        list.replaceChildren();\n        if (state.habits.length === 0) {\n          const empty = document.createElement('div');\n          empty.className = 'empty-state';\n          empty.textContent = 'Your list is clear. Add one small habit to get started.';\n          list.append(empty);\n        }\n        for (const habit of state.habits) {\n          const row = document.createElement('article');\n          row.className = 'panel habit';\n          const checkbox = document.createElement('input');\n          checkbox.className = 'habit-check';\n          checkbox.type = 'checkbox';\n          checkbox.checked = checkedToday(habit.id);\n          checkbox.setAttribute('aria-label', `Mark ${habit.name} complete`);\n          checkbox.addEventListener('change', () => {\n            const key = dateKey(today);\n            state.completed[key] ||= {};\n            if (checkbox.checked) state.completed[key][habit.id] = true;\n            else delete state.completed[key][habit.id];\n            save();\n            render();\n          });\n          const emoji = document.createElement('span');\n          emoji.className = 'habit-emoji';\n          emoji.setAttribute('aria-hidden', 'true');\n          emoji.textContent = habit.emoji || '✨';\n          const info = document.createElement('div');\n          info.className = 'habit-info';\n          const name = document.createElement('div');\n          name.className = 'habit-name';\n          name.textContent = habit.name;\n          const meta = document.createElement('div');\n          meta.className = 'habit-meta';\n          meta.textContent = checkbox.checked ? 'Completed today — nice work!' : 'A small step is still a step';\n          info.append(name, meta);\n          const streak = document.createElement('span');\n          streak.className = 'habit-streak';\n          streak.textContent = `${streakFor(habit.id)} day streak`;\n          const remove = document.createElement('button');\n          remove.className = 'remove-button';\n          remove.type = 'button';\n          remove.textContent = '×';\n          remove.setAttribute('aria-label', `Remove ${habit.name}`);\n          remove.addEventListener('click', () => {\n            state.habits = state.habits.filter((item) => item.id !== habit.id);\n            save();\n            render();\n          });\n          row.append(checkbox, emoji, info, streak, remove);\n          list.append(row);\n        }\n      }\n\n      function renderWeek() {\n        const bars = document.getElementById('week-bars');\n        bars.replaceChildren();\n        const first = shiftDate(today, -6);\n        let totalDone = 0;\n        let totalPossible = 0;\n        for (let offset = 0; offset < 7; offset += 1) {\n          const date = shiftDate(first, offset);\n          const key = dateKey(date);\n          const done = state.habits.filter((habit) => state.completed[key]?.[habit.id]).length;\n          totalDone += done;\n          totalPossible += state.habits.length;\n          const column = document.createElement('div');\n          column.className = 'day-column';\n          const track = document.createElement('div');\n          track.className = 'bar-track';\n          const fill = document.createElement('div');\n          fill.className = `bar-fill${key === dateKey(today) ? ' today' : ''}`;\n          fill.style.height = `${state.habits.length ? Math.max(done / state.habits.length * 100, done ? 8 : 0) : 0}%`;\n          track.append(fill);\n          const label = document.createElement('span');\n          label.className = 'day-label';\n          label.textContent = new Intl.DateTimeFormat(undefined, { weekday: 'short' }).format(date);\n          column.append(track, label);\n          bars.append(column);\n        }\n        document.getElementById('week-range').textContent = `${new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' }).format(first)} – ${new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' }).format(today)}`;\n        document.getElementById('week-summary').textContent = `${totalDone} / ${totalPossible} completed`;\n      }\n\n      function render() {\n        renderHabits();\n        const done = state.habits.filter((habit) => checkedToday(habit.id)).length;\n        const total = state.habits.length;\n        const percent = total ? Math.round(done / total * 100) : 0;\n        document.getElementById('progress-count').textContent = `${done} of ${total} habits`;\n        document.getElementById('progress-percent').textContent = `${percent}%`;\n        document.getElementById('progress-fill').style.width = `${percent}%`;\n        document.getElementById('progress-ring').style.setProperty('--progress', `${percent}%`);\n        document.getElementById('progress-bar').setAttribute('aria-valuenow', String(percent));\n        document.getElementById('progress-note').textContent = total === 0 ? 'Add a habit and start your day.' : percent === 100 ? 'Everything done. Take a moment to celebrate!' : `${total - done} more ${total - done === 1 ? 'habit' : 'habits'} to go. Keep it up!`;\n        document.getElementById('habit-total').textContent = `${total} ${total === 1 ? 'habit' : 'habits'}`;\n        document.getElementById('streak-number').textContent = String(Math.max(0, ...state.habits.map((habit) => streakFor(habit.id))));\n        renderWeek();\n      }\n\n      document.getElementById('add-form').addEventListener('submit', (event) => {\n        event.preventDefault();\n        const nameInput = document.getElementById('habit-name');\n        const emojiInput = document.getElementById('habit-emoji');\n        const name = nameInput.value.trim();\n        if (!name) { nameInput.focus(); return; }\n        state.habits.push({ id: `habit-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, name, emoji: emojiInput.value.trim() || '✨' });\n        save();\n        nameInput.value = '';\n        emojiInput.value = '✨';\n        render();\n        nameInput.focus();\n      });\n      render();\n    })();\n  </script>\n</body>\n</html>\n"
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Habit Tracker</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5fa;
+    color: #222;
+    padding: 25px;
+}
+
+.container {
+    max-width: 750px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #6254dc;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #777;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px #0000000d;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.stat {
+    text-align: center;
+    background: #f6f5ff;
+    padding: 18px 8px;
+    border-radius: 12px;
+}
+
+.stat h2 {
+    color: #6254dc;
+    margin-bottom: 5px;
+}
+
+.stat p {
+    font-size: 13px;
+    color: #777;
+}
+
+.progress-bar {
+    height: 12px;
+    background: #eee;
+    border-radius: 20px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: #6254dc;
+    transition: 0.3s;
+}
+
+.add-box {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    font-size: 15px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 12px 17px;
+    background: #6254dc;
+    color: white;
+    font-weight: bold;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.habit {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 5px;
+    border-bottom: 1px solid #eee;
+    gap: 10px;
+}
+
+.habit:last-child {
+    border-bottom: none;
+}
+
+.habit-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.habit input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    accent-color: #6254dc;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: #aaa;
+}
+
+.delete {
+    background: #ffeded;
+    color: #e34b4b;
+    padding: 8px 12px;
+}
+
+.reset {
+    background: #222;
+    margin-top: 15px;
+    width: 100%;
+}
+
+footer {
+    text-align: center;
+    color: #999;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+@media(max-width: 500px) {
+    body {
+        padding: 15px;
     }
 
-Run MCP tool
+    header h1 {
+        font-size: 26px;
+    }
 
-    daily-habit-trackar
+    .stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
 
-/home.html
-sohamjoshi1108-spec
-sohamjoshi1108-spec
-Create home.html
-9feb9c9
- · 
-3 minutes ago
-0 lines (0 loc) · 1 Byte
+    .stat {
+        padding: 14px 5px;
+    }
 
+    .add-box {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
 
+<body>
+
+<div class="container">
+
+<header>
+    <h1>✨ Daily Habit Tracker</h1>
+    <p>Build better habits, one day at a time!</p>
+    <p id="today" style="margin-top:12px;"></p>
+</header>
+
+<div class="card">
+    <h3>📊 Your Daily Progress</h3>
+
+    <div class="stats">
+        <div class="stat">
+            <h2 id="total">0</h2>
+            <p>Total Habits</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="done">0</h2>
+            <p>Completed</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="percentage">0%</h2>
+            <p>Progress</p>
+        </div>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>➕ Add New Habit</h3>
+
+    <div class="add-box">
+        <input
+            type="text"
+            id="habitInput"
+            placeholder="Enter your new habit..."
+        >
+
+        <button onclick="addHabit()">Add Habit</button>
+    </div>
+</div>
+
+<div class="card">
+    <h3>📅 Today's Habits</h3>
+
+    <div id="habitList"></div>
+
+    <button class="reset" onclick="resetHabits()">
+        Reset Today's Progress
+    </button>
+</div>
+
+<footer>
+    Made with ❤️ | Stay Consistent, Stay Successful!
+</footer>
+
+</div>
+
+<script>
+
+// Get today's date
+function getToday() {
+    return new Date().toLocaleDateString();
+}
+
+document.getElementById("today").innerText =
+    new Date().toDateString();
+
+// Load saved data
+let savedData = JSON.parse(
+    localStorage.getItem("habitTracker")
+) || {};
+
+let habits = savedData.habits || [];
+
+let lastDate = savedData.date || getToday();
+
+// Reset completion when a new day starts
+if (lastDate !== getToday()) {
+    habits.forEach(habit => habit.done = false);
+    lastDate = getToday();
+    saveData();
+}
+
+// Save data
+function saveData() {
+    localStorage.setItem(
+        "habitTracker",
+        JSON.stringify({
+            habits: habits,
+            date: lastDate
+        })
+    );
+}
+
+// Add habit
+function addHabit() {
+    let input = document.getElementById("habitInput");
+    let name = input.value.trim();
+
+    if (name === "") {
+        alert("Please enter a habit!");
+        return;
+    }
+
+    habits.push({
+        id: Date.now(),
+        name: name,
+        done: false
+    });
+
+    input.value = "";
+
+    saveData();
+    displayHabits();
+}
+
+// Display habits
+function displayHabits() {
+    let list = document.getElementById("habitList");
+    list.innerHTML = "";
+
+    habits.forEach(habit => {
+
+        let div = document.createElement("div");
+        div.className = "habit";
+
+        let left = document.createElement("div");
+        left.className = "habit-left";
+
+        let checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = habit.done;
+
+        checkbox.onchange = function() {
+            habit.done = checkbox.checked;
+            saveData();
+            displayHabits();
+        };
+
+        let span = document.createElement("span");
+        span.textContent = habit.name;
+
+        if (habit.done) {
+            span.classList.add("completed");
+        }
+
+        left.appendChild(checkbox);
+        left.appendChild(span);
+
+        let deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delete";
+        deleteBtn.className = "delete";
+
+        deleteBtn.onclick = function() {
+            habits = habits.filter(h => h.id !== habit.id);
+            saveData();
+            displayHabits();
+        };
+
+        div.appendChild(left);
+        div.appendChild(deleteBtn);
+
+        list.appendChild(div);
+    });
+
+    updateStats();
+}
+
+// Update statistics
+function updateStats() {
+    let total = habits.length;
+    let completed = habits.filter(h => h.done).length;
+
+    let percentage = total === 0
+        ? 0
+        : Math.round((completed / total) * 100);
+
+    document.getElementById("total").innerText = total;
+    document.getElementById("done").innerText = completed;
+    document.getElementById("percentage").innerText =
+        percentage + "%";
+
+    document.getElementById("progress").style.width =
+        percentage + "%";
+}
+
+// Reset progress
+function resetHabits() {
+    if (confirm("Reset all today's completed habits?")) {
+        habits.forEach(habit => habit.done = false);
+
+        saveData();
+        displayHabits();
+    }
+}
+
+// Enter key support
+document.getElementById("habitInput")
+.addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+        addHabit();
+    }
+});
+
+// Initial display
+displayHabits();
+
+</script>
+
+</body>
+</html>
