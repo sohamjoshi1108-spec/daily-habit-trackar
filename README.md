@@ -26,7 +26,8 @@
 # Notifications 
    1. habit reminders
    2. missed habit alerts
-   3. weekly progress summaries 
+   3. weekly progress summaries
+[image](https://play-lh.googleusercontent.com/UMVQWMF2jBQ9hKYR8dESDoc2vKE12TgZRNn7Ae1ZKfp5yqW-RQkJMt4USgIFCK1WjES_P4ttmQdP5lRvVUCKeA)
  
 
 
